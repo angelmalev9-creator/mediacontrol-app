@@ -23,7 +23,7 @@ jobs:
     env:
       BUNDLE_ID: bg.mediagrup.mediacontrol
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Тайните на App Store Connect
         env:
@@ -53,7 +53,7 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
           python3 scripts/asc.py prepare "$BUNDLE_ID" "Media Control"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
 
@@ -69,7 +69,6 @@ jobs:
         env:
           TEAM_ID: ${{ steps.asc.outputs.team_id }}
         run: |
-          set -o pipefail
           VERSION=$(node -p "require('./package.json').version")
           BUILD=$((GITHUB_RUN_NUMBER + 1))
           echo "версия $VERSION ($BUILD), екип $TEAM_ID"
@@ -79,14 +78,16 @@ jobs:
             -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
             MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
-            archive | tail -40
+            archive > "$RUNNER_TEMP/archive.log" 2>&1 || {
+              msg=$(grep -E "error:|\*\* ARCHIVE FAILED|No profiles|requires a provisioning|Signing for" "$RUNNER_TEMP/archive.log" | head -20 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+              echo "::error title=xcodebuild archive::$msg"; tail -60 "$RUNNER_TEMP/archive.log"; exit 1; }
+          tail -15 "$RUNNER_TEMP/archive.log"
 
       - name: Качване в App Store Connect (TestFlight)
         if: ${{ inputs.upload && steps.asc.outputs.app_exists == 'true' }}
         env:
           TEAM_ID: ${{ steps.asc.outputs.team_id }}
         run: |
-          set -o pipefail
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -101,7 +102,11 @@ jobs:
           EOF
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/export" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -30
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$RUNNER_TEMP/export.log" 2>&1 || {
+              msg=$(grep -E "error|Error|failed" "$RUNNER_TEMP/export.log" | head -20 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+              echo "::error title=Качване в App Store Connect::$msg"; tail -60 "$RUNNER_TEMP/export.log"; exit 1; }
+          tail -15 "$RUNNER_TEMP/export.log"
+          echo "::notice title=TestFlight::Билд $((GITHUB_RUN_NUMBER + 1)) е качен — след 5–15 мин е в App Store Connect → TestFlight."
           echo "Качено. След 5–15 мин билдът се вижда в App Store Connect → TestFlight."
 
       - name: Изчисти ключа

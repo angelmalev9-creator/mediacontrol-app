@@ -56,5 +56,7 @@ else
   adb shell svc wifi enable; adb shell svc data enable
 fi
 adb logcat -d | grep -E "Capacitor|chromium|AndroidRuntime|FATAL" | tail -300 > "$OUT/$KIND-logcat.txt"
-grep -E "FATAL|AndroidRuntime" "$OUT/$KIND-logcat.txt" && echo "::error::приложението се срина" || true
+if grep -q "FATAL EXCEPTION" "$OUT/$KIND-logcat.txt"; then
+  echo "::error title=Срив::$(grep -A6 'FATAL EXCEPTION' "$OUT/$KIND-logcat.txt" | head -8 | sed ':a;N;$!ba;s/\n/%0A/g')"
+fi
 exit 0
