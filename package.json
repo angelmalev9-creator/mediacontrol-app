@@ -8,6 +8,7 @@
     "sync": "npx cap sync"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "8.0.1",
     "@capacitor/android": "8.7.1",
     "@capacitor/app": "8.1.2",
     "@capacitor/browser": "8.0.5",
@@ -18,10 +19,9 @@
     "@capacitor/preferences": "8.0.1",
     "@capacitor/share": "8.0.3",
     "@capacitor/splash-screen": "8.0.2",
-    "@capacitor-community/keep-awake": "8.0.1"
+    "@capgo/native-purchases": "8.11.2"
   },
   "devDependencies": {
-    "@capacitor/assets": "3.0.5",
     "@capacitor/cli": "8.7.1"
   }
 }

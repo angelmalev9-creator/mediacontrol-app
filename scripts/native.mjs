@@ -39,6 +39,7 @@ if (which === 'android') {
         '$1<uses-feature android:name="android.hardware.touchscreen" android:required="false" />$1<application');
     }
     if (!s.includes('android:banner=')) s = s.replace(/<application\b/, '<application\n        android:banner="@drawable/banner"');
+    if (!s.includes('com.android.vending.BILLING')) s = s.replace(/(\s*)<\/manifest>/, '$1    <uses-permission android:name="com.android.vending.BILLING" />$1</manifest>');
     if (!s.includes('LEANBACK_LAUNCHER')) {
       must(s.includes('android.intent.category.LAUNCHER'), 'LAUNCHER category');
       s = s.replace(/(\s*)<category android:name="android\.intent\.category\.LAUNCHER"\s*\/>/,
