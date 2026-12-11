@@ -1,0 +1,27 @@
+{
+  "name": "mediacontrol-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Медия Контрол — мобилното приложение на Медия Груп (панел + плейър), Capacitor 8",
+  "scripts": {
+    "native": "node scripts/native.mjs",
+    "sync": "npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/network": "8.0.1",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor-community/keep-awake": "8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "8.7.1"
+  }
+}

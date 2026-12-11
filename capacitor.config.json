@@ -1,0 +1,35 @@
+{
+  "appId": "bg.mediagrup.mediacontrol",
+  "appName": "Медия Контрол",
+  "webDir": "www",
+  "backgroundColor": "#141519",
+  "appendUserAgent": "MediaControlApp/1",
+  "server": {
+    "url": "https://mediagrup.bg/mediacontrol/app/",
+    "errorPath": "offline.html",
+    "allowNavigation": ["mediagrup.bg", "www.mediagrup.bg"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "scrollEnabled": true,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#141519",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK"
+    }
+  }
+}
