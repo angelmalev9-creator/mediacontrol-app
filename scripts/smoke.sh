@@ -5,7 +5,13 @@ set -u
 KIND="${1:-phone}"
 PKG=bg.mediagrup.mediacontrol
 OUT=smoke; mkdir -p "$OUT"
-shot() { adb exec-out screencap -p > "$OUT/$KIND-$1.png"; echo "снимка $KIND-$1"; }
+page() {   # какво е отворено в WebView-а (debug APK → DevTools)
+  local pid; pid=$(adb shell pidof $PKG | tr -d '\r' | awk '{print $1}')
+  [ -n "$pid" ] || { echo "$1: няма процес" >> "$OUT/$KIND-pages.txt"; return; }
+  adb forward tcp:9222 localabstract:webview_devtools_remote_$pid >/dev/null 2>&1
+  echo "$1: $(timeout 15 node scripts/devtools.mjs 9222 2>&1 | head -c 1500)" >> "$OUT/$KIND-pages.txt"
+}
+shot() { adb exec-out screencap -p > "$OUT/$KIND-$1.png"; echo "снимка $KIND-$1"; page "$1"; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/$KIND-$1.xml" 2>/dev/null; }
 # центъра на първия елемент с този текст (от uiautomator) → "x y"
 center() {
