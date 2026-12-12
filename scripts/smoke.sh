@@ -31,7 +31,11 @@ if [ "$KIND" = tv ]; then
 else
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 fi
-sleep 25
+sleep 20
+front() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -q "$PKG"; }
+if ! front; then echo "::warning::$KIND: приложението не е отпред след 20 с — пускам го пак"; adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 12; fi
+read W H <<<"$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')"
+tapp() { adb shell input tap $(( W * $1 / 1000 )) $(( H * $2 / 1000 )); }
 shot 1-start; dump 1-start
 adb shell dumpsys activity activities | grep -m3 -E "mResumedActivity|topResumedActivity" > "$OUT/$KIND-activity.txt"
 grep -q "$PKG" "$OUT/$KIND-activity.txt" && echo "приложението е отпред" || echo "::warning::приложението не е отпред"
@@ -41,21 +45,22 @@ if [ "$KIND" = tv ]; then
   adb shell input keyevent KEYCODE_BACK; sleep 3; shot 3-back-sheet
 else
   XY=$(center 1-start "Управление")
-  if [ -n "$XY" ]; then adb shell input tap $XY; sleep 15; shot 2-panel; dump 2-panel; else echo "::warning::няма бутон „Управление“"; fi
+  if [ -n "$XY" ]; then adb shell input tap $XY; else tapp 500 490; fi
+  sleep 15; shot 2-panel
   adb shell input keyevent KEYCODE_BACK; sleep 6; shot 3-after-back
   adb shell pm clear $PKG >/dev/null; adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20
   dump 3-fresh
+  shot 3-fresh
   XY=$(center 3-fresh "Този екран")
-  if [ -n "$XY" ]; then
-    adb shell input tap $XY; sleep 15; shot 4-player
-    adb shell input keyevent KEYCODE_BACK; sleep 3; shot 5-back-sheet
-  fi
+  if [ -n "$XY" ]; then adb shell input tap $XY; else tapp 500 632; fi
+  sleep 15; shot 4-player
+  adb shell input keyevent KEYCODE_BACK; sleep 3; shot 5-back-sheet
   adb shell svc wifi disable; adb shell svc data disable
   adb shell am force-stop $PKG; sleep 2
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15; shot 6-offline
   adb shell svc wifi enable; adb shell svc data enable
 fi
-adb logcat -d | grep -E "Capacitor|chromium|AndroidRuntime|FATAL" | tail -300 > "$OUT/$KIND-logcat.txt"
+adb logcat -d | grep -E "Capacitor|chromium|AndroidRuntime|FATAL|ActivityTaskManager|WindowManager: .*(Focus|focus)" | tail -400 > "$OUT/$KIND-logcat.txt"
 if grep -q "FATAL EXCEPTION" "$OUT/$KIND-logcat.txt"; then
   echo "::error title=Срив::$(grep -A6 'FATAL EXCEPTION' "$OUT/$KIND-logcat.txt" | head -8 | sed ':a;N;$!ba;s/\n/%0A/g')"
 fi
