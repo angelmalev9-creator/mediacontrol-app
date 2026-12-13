@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'store/**', 'keystore/**']
+    paths-ignore: ['**.md', 'store/**', 'keystore/**', 'player/**', '.github/workflows/player-android.yml']
 
 permissions:
   contents: write

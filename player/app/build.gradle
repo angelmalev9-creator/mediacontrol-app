@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'bg.mediagrup.player'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'bg.mediagrup.mediacontrol.player'
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
+        versionName(System.getenv('VERSION_NAME') ?: '1.0.0')
+        ndk {
+            // 32-bit too: many TV boxes run 32-bit Android (Python 3.11 is the last with armeabi-v7a / x86)
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (System.getenv('MC_KEYSTORE')) {
+                storeFile file(System.getenv('MC_KEYSTORE'))
+                storePassword System.getenv('MC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('MC_KEY_ALIAS') ?: 'upload'
+                keyPassword System.getenv('MC_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('MC_KEYSTORE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.11'
+        pyc {
+            src = false
+        }
+    }
+}

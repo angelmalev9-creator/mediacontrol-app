@@ -1,0 +1,175 @@
+name: Player Android (APK)
+
+# „Медия Контрол Плейър“ — плейърът за Android като отделно APK (същият плейър като за Windows: sbagent.py в Python).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['player/**', '.github/workflows/player-android.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Плейърът (Python) — проверка и пакет за APK-то
+        run: |
+          python -W error -m py_compile player/receiver/screenbridge/sbagent.py player/receiver/screenbridge/sbupdate.py player/app/src/main/python/mcplayer.py
+          node --check player/receiver/screenbridge/renderer/renderer.js
+          grep -m1 "^VERSION = " player/receiver/screenbridge/sbagent.py
+          mkdir -p player/app/src/main/assets
+          (cd player/receiver && zip -qr -X ../app/src/main/assets/receiver.zip screenbridge -x '*/__pycache__/*')
+          unzip -l player/app/src/main/assets/receiver.zip
+
+      - name: Ключ за подписване на плейъра
+        env:
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$PW" ]; then
+            echo "::warning::Няма тайна ANDROID_KEYSTORE_PASSWORD — само debug APK."
+            exit 0
+          fi
+          if [ ! -f keystore/player.jks ]; then
+            mkdir -p keystore
+            keytool -genkeypair -keystore keystore/player.jks -alias player -keyalg RSA -keysize 4096 -validity 10950 \
+              -storepass "$PW" -keypass "$PW" -dname "CN=Media Group, O=Media Group EOOD, L=Sofia, C=BG"
+            keytool -list -v -keystore keystore/player.jks -storepass "$PW" | grep -E "SHA1:|SHA256:" > keystore/player-fingerprints.txt
+            git config user.name "mediacontrol-ci"
+            git config user.email "ci@mediagrup.bg"
+            git add keystore/player.jks keystore/player-fingerprints.txt
+            git commit -m "Ключ за подписване на Медия Контрол Плейър (APK извън Google Play; паролата е в тайните)"
+            git pull --rebase --autostash && git push
+          fi
+          echo "MC_KEYSTORE=$GITHUB_WORKSPACE/keystore/player.jks" >> "$GITHUB_ENV"
+          echo "MC_KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+          echo "MC_KEY_ALIAS=player" >> "$GITHUB_ENV"
+
+      - name: Билд (APK)
+        working-directory: player
+        run: |
+          export VERSION_CODE=$GITHUB_RUN_NUMBER
+          export VERSION_NAME=1.0.$GITHUB_RUN_NUMBER
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          set +e
+          gradle --no-daemon assembleRelease assembleDebug > ../build.log 2>&1
+          st=$?
+          set -e
+          tail -40 ../build.log
+          if [ $st -ne 0 ]; then
+            msg=$(grep -E "error:|FAILURE|What went wrong|e: |> |Exception" ../build.log | head -25 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Gradle::$msg"
+            exit $st
+          fi
+          ls -la app/build/outputs/apk/release app/build/outputs/apk/debug
+
+      - name: Проверка на APK-то
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          for f in player/app/build/outputs/apk/release/*.apk player/app/build/outputs/apk/debug/*.apk; do
+            echo "== $f $(du -h "$f" | cut -f1)"
+            $BT/aapt2 dump badging "$f" | grep -E "^package|sdkVersion|native-code|launchable" || true
+            $BT/apksigner verify --print-certs "$f" | grep -E "Signer #1 certificate (DN|SHA-256)" || true
+            unzip -l "$f" | grep -E "assets/(receiver.zip|chaquopy)" | head -5
+          done
+
+      - name: Билдовете в клона ci-builds-player (последният)
+        run: |
+          set -e
+          mkdir -p /tmp/out
+          REL=$(ls player/app/build/outputs/apk/release/*.apk | head -1)
+          cp "$REL" /tmp/out/MediaControlPlayer-$VERSION_NAME$( [ -n "${MC_KEYSTORE:-}" ] || echo -unsigned ).apk
+          cp player/app/build/outputs/apk/debug/app-debug.apk /tmp/out/MediaControlPlayer-$VERSION_NAME-debug.apk
+          (cd /tmp/out && sha256sum *.apk > SHA256SUMS.txt)
+          echo "run $GITHUB_RUN_NUMBER, commit $GITHUB_SHA, version $VERSION_NAME, receiver $(grep -m1 '^VERSION = ' player/receiver/screenbridge/sbagent.py), signed: ${MC_KEYSTORE:+yes}" > /tmp/out/BUILD.txt
+          cd /tmp/out && git init -q -b b && git add -A && git -c user.name=mediacontrol-ci -c user.email=ci@mediagrup.bg commit -q -m "Player build $VERSION_NAME"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" b:ci-builds-player
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-debug-apk
+          path: player/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: ${{ matrix.name != 'phone' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: phone
+            api: 34
+            target: google_apis
+            profile: pixel_6
+            arch: x86_64
+          - name: tv
+            api: 34
+            target: android-tv
+            profile: tv_1080p
+            arch: x86
+          - name: old
+            api: 28
+            target: google_apis
+            profile: pixel_2
+            arch: x86_64
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-debug-apk
+          path: apk
+      - name: Тестово съдържание (снимка + видео) и KVM
+        run: |
+          mv apk/app-debug.apk apk/player-debug.apk
+          mkdir -p media
+          python3 player/ci/mkpng.py media/image.png
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 6 \
+            -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p -profile:v baseline -c:a aac -b:a 64k -movflags +faststart media/video.mp4
+          ls -la media
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Емулатор ${{ matrix.name }} (Android API ${{ matrix.api }})
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: ${{ matrix.arch }}
+          profile: ${{ matrix.profile }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash player/ci/emu.sh ${{ matrix.name }}
+      - name: Снимките в клона ci-shots-player-${{ matrix.name }}
+        if: always()
+        run: |
+          mkdir -p shots && cd shots
+          echo "run $GITHUB_RUN_NUMBER $GITHUB_SHA" > RUN.txt
+          git init -q -b s && git add -A && git -c user.name=mediacontrol-ci -c user.email=ci@mediagrup.bg commit -q -m "player ${{ matrix.name }} $GITHUB_RUN_NUMBER"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s:ci-shots-player-${{ matrix.name }}

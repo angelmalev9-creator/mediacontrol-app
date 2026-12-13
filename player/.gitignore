@@ -1,0 +1,5 @@
+build/
+.gradle/
+local.properties
+app/src/main/assets/receiver.zip
+__pycache__/

@@ -1,0 +1,26 @@
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;background:#000;overflow:hidden;transform-origin:50% 50%}
+.sb-root{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:hidden}
+.sb-layer{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;
+  font-family:system-ui,"Segoe UI",Roboto,"Noto Sans","DejaVu Sans",sans-serif}
+.sb-zone{background:#000;contain:strict}
+/* "На цял екран" clip: its zone covers the whole screen while it plays */
+.sb-zone.sb-takeover{left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:1000!important}
+.sb-slot{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;
+  transition:opacity .45s ease;will-change:opacity;background:transparent}
+.sb-slot.sb-cut{transition:none}
+.sb-slot.sb-slide{transform:translateX(4%);transition:opacity .45s ease,transform .45s ease}
+.sb-slot.sb-on{opacity:1;transform:none}
+.sb-doc{display:flex;align-items:center;justify-content:center;color:#9fb0c6;font-size:3vmin}
+.sb-ticker{width:100%;height:100%;display:flex;align-items:center;overflow:hidden}
+.sb-ticker-track{display:inline-block;white-space:nowrap;will-change:transform}
+.sb-progress-track{width:90%;height:22%;border-radius:99px;background:#ffffff40;overflow:hidden}
+.sb-progress-fill{height:100%;border-radius:99px}
+#overlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:50;background:#000;color:#56637a;display:flex;align-items:flex-end;
+  justify-content:flex-start;padding:2vmin;box-sizing:border-box;font:1.6vmin system-ui,sans-serif}
+/* 2.6.3: the blurred picture that fills the rest of a zone (behind the picture itself) */
+.sb-backdrop{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;display:block;filter:blur(26px) brightness(.62) saturate(1.15);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.sb-backdrop.sb-on{opacity:1}
+.sb-backdrop.sb-cut{transition:none}
+.hidden{display:none!important}
