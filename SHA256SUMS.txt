@@ -1,0 +1,2 @@
+fda54c538b452c9b38c6be4abd5cc44ba2475966063829a6c86c1b324ccd7dda  MediaControlPlayer-1.0.4-debug.apk
+f78a46fbea8a643d3407c7102873ff5d1f6eede4f00aa1f522670c05a1dfc636  MediaControlPlayer-1.0.4.apk
