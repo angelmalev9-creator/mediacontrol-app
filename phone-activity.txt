@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{7360009 u0 bg.mediagrup.mediacontrol/.MainActivity t8}
