@@ -1,0 +1,25 @@
+API 34, x86, WebView Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+PASS инсталиране
+SAW: SYSTEM_ALERT_WINDOW: allow
+плейърът отговори след 2 с: 2.6.17, paired False, http://10.0.2.2:18080
+PASS плейърът (Python) тръгна, 2.6.17, още не е свързан
+PASS екранът показва страницата за свързване
+PASS свързване с кода от екрана
+PASS панелът вижда екрана: sbr-2.6.17-android
+PASS снимката и видеото са свалени
+PASS плейърът е на началната страница
+PASS доклад: снимката е показана (event img1)
+PASS доклад: видеото е изиграно (event vid1)
+PASS страницата докладва (renderer health)
+PASS LAN управление на дисплея: os android
+PASS без срив (FATAL)
+PASS Назад ×5 отваря менюто за поддръжка
+PASS плейърът остава отпред (Назад не го затваря)
+PASS връща се отпред сам след HOME (до ~100 с)
+PASS проверка за нова версия в mediagrup.bg (TLS)
+PASS след рестарт: плейърът е отпред сам
+PASS след рестарт: свързан, без нов код
+PASS след рестарт: пак докладва на панела
+PASS след рестарт: показва съдържанието
+SAW след рестарт: SYSTEM_ALERT_WINDOW: allow; time=+41s764ms ago
+RESULT tv: 20 ok, 0 fail
