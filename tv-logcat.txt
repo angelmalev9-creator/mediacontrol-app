@@ -1,0 +1,126 @@
+12-13 11:50:32.709  2920  2920 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:50:32.718  2920  2920 I AndroidRuntime: Using default boot image
+12-13 11:50:32.718  2920  2920 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:50:32.810  1316  2933 W chromium: [FTL:1316:2933:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:32.810  1316  2933 W chromium: "assistant.api.events.RecognitionEvent" from publisher "InitializeInternal"
+12-13 11:50:32.847  2920  2920 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 11:50:32.900  2920  2920 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-13 11:50:32.927   484   551 W ActivityTaskManager: callingPackage for (uid=2000, pid=2920) has no WPC
+12-13 11:50:32.992   484   551 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=bg.mediagrup.mediacontrol/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-13 11:50:33.104  2920  2920 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:50:33.272  1316  2933 W chromium: [FTL:1316:2933:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:33.272  1316  2933 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-13 11:50:33.272  1316  2933 W chromium: [FTL:1316:2933:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:33.272  1316  2933 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-13 11:50:33.273  1316  2933 W chromium: [FTL:1316:2933:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:33.273  1316  2933 W chromium: "assistant.api.events.MetricEvent" from publisher "UmaMetricsForwarder"
+12-13 11:50:33.274  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:33.274  1316  2939 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-13 11:50:33.274  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:33.274  1316  2939 W chromium: "assistant.api.events.ConversationEvent" from publisher "ActivityManagerImpl"
+12-13 11:50:33.711   484   515 I ActivityManager: Start proc 3042:com.google.android.webview:webview_service/u0a93 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-13 11:50:34.230  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.230  1316  2939 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-13 11:50:34.380   484   515 I ActivityManager: Start proc 3078:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {bg.mediagrup.mediacontrol/org.chromium.content.app.SandboxedProcessService0:0}
+12-13 11:50:34.520  3078  3078 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-13 11:50:34.570  1316  2933 W chromium: [FTL:1316:2933:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.570  1316  2933 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-13 11:50:34.725  1316  2939 E chromium: [FTL:1316:2939:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-13 11:50:34.751  1316  2939 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-13 11:50:34.751  1316  2939 E chromium: by "DelegatingActionExecutor"
+12-13 11:50:34.751  1316  2939 W chromium: [FTL:1316:2939:WARNING:action_processor.cc(197)] Failed to find
+12-13 11:50:34.751  1316  2939 W chromium: |conversation_id| for |interaction_id|: 0
+12-13 11:50:34.751  1316  2945 W chromium: [FTL:1316:2945:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.751  1316  2945 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-13 11:50:34.752  1316  2939 W chromium: [FTL:1316:2939:WARNING:action_processor.cc(197)] Failed to find
+12-13 11:50:34.753  1316  2939 W chromium: |conversation_id| for |interaction_id|: 66
+12-13 11:50:34.753  1316  2945 W chromium: [FTL:1316:2945:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.753  1316  2945 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-13 11:50:34.762  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.763  1316  2939 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-13 11:50:34.763  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.763  1316  2939 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-13 11:50:34.764  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:34.773  1316  2939 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-13 11:50:35.068  2971  2971 D Capacitor: Starting BridgeActivity
+12-13 11:50:35.116   484   515 I ActivityManager: Start proc 3115:com.google.android.webview:webview_apk/u0a93 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-13 11:50:35.160  2971  2971 D Capacitor: Registering plugin instance: CapacitorCookies
+12-13 11:50:35.178  2971  2971 D Capacitor: Registering plugin instance: WebView
+12-13 11:50:35.185  2971  2971 D Capacitor: Registering plugin instance: CapacitorHttp
+12-13 11:50:35.189  2971  2971 D Capacitor: Registering plugin instance: SystemBars
+12-13 11:50:35.196  2971  2971 D Capacitor: Registering plugin instance: KeepAwake
+12-13 11:50:35.198  2971  2971 D Capacitor: Registering plugin instance: App
+12-13 11:50:35.211  2971  2971 D Capacitor: Registering plugin instance: Browser
+12-13 11:50:35.217  2971  2971 D Capacitor: Registering plugin instance: Filesystem
+12-13 11:50:35.224  2971  2971 D Capacitor: Registering plugin instance: Network
+12-13 11:50:35.227  2971  2971 D Capacitor: Registering plugin instance: Preferences
+12-13 11:50:35.231  2971  2971 D Capacitor: Registering plugin instance: Share
+12-13 11:50:35.265  2971  2971 D Capacitor: Registering plugin instance: SplashScreen
+12-13 11:50:35.269  2971  2971 D Capacitor: Registering plugin instance: NativePurchases
+12-13 11:50:35.366  2971  2971 W Capacitor: Unable to read file at path public/plugins
+12-13 11:50:35.369  2971  2971 W Capacitor: Invalid url, using fallback
+12-13 11:50:35.376  2971  2971 D Capacitor: Loading app at https://mediagrup.bg/mediacontrol/app/
+12-13 11:50:35.492  2971  2971 D Capacitor: App started
+12-13 11:50:35.506  2971  2971 D Capacitor/AppPlugin: Firing change: true
+12-13 11:50:35.506  2971  2971 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-13 11:50:35.506  2971  2971 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-13 11:50:35.560  2971  2971 E Capacitor/BrowserPlugin: Error binding to custom tabs service
+12-13 11:50:35.560  2971  2971 D Capacitor: App resumed
+12-13 11:50:35.573  2971  3144 V Capacitor/NetworkPlugin: Notifying listeners for event networkStatusChange
+12-13 11:50:35.573  2971  3144 D Capacitor/NetworkPlugin: No listeners found for event networkStatusChange
+12-13 11:50:35.924  3115  3148 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle.apk-stable-567263631:48)
+12-13 11:50:36.266  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:36.266  1316  2939 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-13 11:50:36.296  1316  2933 W chromium: [FTL:1316:2933:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:36.296  1316  2933 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-13 11:50:36.776  1316  2939 E chromium: [FTL:1316:2939:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-13 11:50:36.776  1316  2939 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-13 11:50:36.776  1316  2939 E chromium: by "DelegatingActionExecutor"
+12-13 11:50:36.776  1316  2939 W chromium: [FTL:1316:2939:WARNING:publisher.cc(33)] No subscribers for event
+12-13 11:50:36.776  1316  2939 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-13 11:50:37.298   484   504 I ActivityTaskManager: Displayed bg.mediagrup.mediacontrol/.MainActivity for user 0: +4s249ms
+12-13 11:50:37.298   484   504 V WindowManager: Sent Transition #3 createdAt=12-13 11:50:32.945 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=bg.mediagrup.mediacontrol/.MainActivity } baseActivity=ComponentInfo{bg.mediagrup.mediacontrol/bg.mediagrup.mediacontrol.MainActivity} topActivity=ComponentInfo{bg.mediagrup.mediacontrol/bg.mediagrup.mediacontrol.MainActivity} origActivity=null realActivity=ComponentInfo{bg.mediagrup.mediacontrol/bg.mediagrup.mediacontrol.MainActivity} numActivities=1 lastActiveTime=45276 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2e5192d Task{5ab57b3 #6 type=standard A=10122:bg.mediagrup.mediacontrol}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{f059e62 bg.mediagrup.mediacontrol.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-13 11:50:37.819  2971  2971 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-13 11:50:37.822  2971  3192 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 51740048, pluginId: Preferences, methodName: get
+12-13 11:50:37.823  2971  3192 V Capacitor: callback: 51740048, pluginId: Preferences, methodName: get, methodData: {"key":"mc-app-mode"}
+12-13 11:50:37.858  2971  2971 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-13 11:50:37.859  2971  3192 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 51740049, pluginId: App, methodName: getInfo
+12-13 11:50:37.859  2971  3192 V Capacitor: callback: 51740049, pluginId: App, methodName: getInfo, methodData: {}
+12-13 11:50:37.884  2971  2971 I Capacitor/Console: File:  - Line 334 - Msg: {"value":null}
+12-13 11:50:37.918  2971  2971 I Capacitor/Console: File:  - Line 334 - Msg: {"name":"Медия Контрол","id":"bg.mediagrup.mediacontrol","build":"10","version":"1.0.0"}
+12-13 11:50:40.256   484  2913 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:1077)
+12-13 11:50:40.256   484  2913 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService$LocalService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:7000)
+12-13 11:50:44.988   484   850 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:1077)
+12-13 11:50:44.988   484   850 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService$LocalService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:7000)
+12-13 11:50:45.720   484  3181 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:1077)
+12-13 11:50:45.720   484  3181 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService$LocalService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:7000)
+12-13 11:50:55.603  3744  3744 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:50:55.606  3744  3744 I AndroidRuntime: Using default boot image
+12-13 11:50:55.606  3744  3744 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:50:55.731  3744  3744 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 11:50:55.798  3744  3744 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 11:50:56.949  3744  3744 D AndroidRuntime: Shutting down VM
+12-13 11:50:57.917  2971  2971 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-13 11:50:57.918  2971  3192 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 51740050, pluginId: Preferences, methodName: set
+12-13 11:50:57.918  2971  3192 V Capacitor: callback: 51740050, pluginId: Preferences, methodName: set, methodData: {"key":"mc-app-mode","value":"player"}
+12-13 11:50:57.926  2971  2971 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-13 11:51:00.048  3805  3983 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(m.hr) took 170.260ms (5932.09 bytecodes/s) (17024B approximate peak alloc)
+12-13 11:51:04.203  2971  3192 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22628464, pluginId: KeepAwake, methodName: keepAwake
+12-13 11:51:04.203  2971  3192 V Capacitor: callback: 22628464, pluginId: KeepAwake, methodName: keepAwake, methodData: {}
+12-13 11:51:04.204  2971  3192 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22628465, pluginId: SystemBars, methodName: hide
+12-13 11:51:04.206  2971  3192 V Capacitor: callback: 22628465, pluginId: SystemBars, methodName: hide, methodData: {}
+12-13 11:51:04.207  2971  3192 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22628466, pluginId: App, methodName: addListener
+12-13 11:51:04.209  2971  3192 V Capacitor: callback: 22628466, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-13 11:51:04.219  2971  2971 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-13 11:51:04.223  2971  2971 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-13 11:51:04.223  2971  2971 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-13 11:51:04.251  2971  2971 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-13 11:51:04.252  2971  2971 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-13 11:51:13.477  4398  4398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:51:13.482  4398  4398 I AndroidRuntime: Using default boot image
+12-13 11:51:13.482  4398  4398 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:51:13.546  4398  4398 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 11:51:13.578  4398  4398 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 11:51:14.609  4398  4398 D AndroidRuntime: Shutting down VM
+12-13 11:51:15.486  2971  2971 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-13 11:51:15.488  2971  2971 I Capacitor/Console: File:  - Line 334 - Msg: {"canGoBack":false}
