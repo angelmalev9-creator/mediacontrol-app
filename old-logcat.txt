@@ -1,0 +1,92 @@
+12-13 23:32:25.526  3455  3455 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-13 23:32:25.537  2006  2023 I ActivityManager: Start proc 3503:com.android.chrome:webview_service/u0a73 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-13 23:32:25.547  3455  3455 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-13 23:32:25.558  2006  2023 I ActivityManager: Start proc 3511:com.android.chrome:sandboxed_process0/u0i0 for webview_service bg.mediagrup.mediacontrol.player/org.chromium.content.app.SandboxedProcessService0
+12-13 23:32:25.841  3455  3455 I MCPlayer: debug server http://10.0.2.2:18080|1
+12-13 23:32:27.280  3584  3626 I python.stdout: mcplayer: installing the bundled player 2.6.17 (had none)
+12-13 23:32:27.580  3584  3626 I python.stdout: mcplayer: player 2.6.17 (app 1.0.4) on Android API 28
+12-13 23:32:27.708  3584  3626 W python.stderr: 2026-12-13 23:32:27,707 INFO ScreenBridge Receiver 2.6.17 started (machine sb-e0707b7706904abba1703d84, linux-x86, renderer http://127.0.0.1:8765/)
+12-13 23:32:27.709  3584  3626 W python.stderr: 2026-12-13 23:32:27,709 WARNING device is not paired yet; run: sbagent.py pair <REGISTRATION_CODE>
+12-13 23:32:28.389  3511  3557 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-13 23:32:31.447  3827  3872 W android.youtub: Long monitor contention with owner yt-background1-3 (3870) at bbye org.chromium.net.impl.NativeCronetProvider.a()(SourceFile:2) waiters=0 in java.lang.Object bagb.get() for 1.133s
+12-13 23:32:32.541  3455  3455 I MCPlayer: start after android.intent.action.BOOT_COMPLETED
+12-13 23:32:37.378  4383  4383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:32:37.691  4383  4383 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:32:37.748  4383  4383 D AndroidRuntime: Shutting down VM
+12-13 23:32:37.777  4383  4468 I AndroidRuntime: NOTE: attach of thread 'Binder:4383_1' failed
+12-13 23:32:38.476  2006  2023 I ActivityManager: Start proc 4529:com.android.chrome/u0a73 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-13 23:32:41.690  4736  4736 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:32:42.200  4736  4736 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:32:45.756  4736  4736 D AndroidRuntime: Shutting down VM
+12-13 23:32:47.982  4873  4873 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:32:48.252  4873  4873 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:32:48.263  4873  4873 D AndroidRuntime: Shutting down VM
+12-13 23:32:48.374  3584  3792 W python.stderr: 2026-12-13 23:32:48,373 INFO paired from the screen as 'Емулатор Android'
+12-13 23:32:48.395  3584  3720 W python.stderr: 2026-12-13 23:32:48,395 INFO new manifest: 2 media item(s), 2 to download
+12-13 23:32:48.410  3584  3720 W python.stderr: 2026-12-13 23:32:48,409 INFO content activated (60a09d729b) — 2 file(s) play from the panel until they are downloaded
+12-13 23:32:48.446  3584  3721 W python.stderr: 2026-12-13 23:32:48,445 INFO media img1 cached (15715 bytes)
+12-13 23:32:48.888  3584  3721 W python.stderr: 2026-12-13 23:32:48,887 INFO media vid1 cached (878734 bytes)
+12-13 23:32:55.371  2167  3185 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-13 23:32:55.692  3584  3724 W python.stderr: 2026-12-13 23:32:55,692 INFO display control: none
+12-13 23:32:58.024  3584  3725 W python.stderr: 2026-12-13 23:32:58,023 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+12-13 23:32:58.151  2006  2771 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:33:08.777  2006  5163 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e
+12-13 23:33:10.709  5575  5575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:10.865  5575  5575 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:10.872  5575  5575 D AndroidRuntime: Shutting down VM
+12-13 23:33:11.026  5606  5606 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:11.080  5606  5606 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:11.083  5606  5606 D AndroidRuntime: Shutting down VM
+12-13 23:33:11.238  5619  5619 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:11.330  5619  5619 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:11.349  5619  5619 D AndroidRuntime: Shutting down VM
+12-13 23:33:11.552  5631  5631 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:11.636  5631  5631 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:11.646  5631  5631 D AndroidRuntime: Shutting down VM
+12-13 23:33:11.751  5647  5647 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:11.804  5647  5647 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:11.847  5647  5647 D AndroidRuntime: Shutting down VM
+12-13 23:33:15.041  5703  5703 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:15.618  5703  5703 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 23:33:16.165  2006  2172 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:33:17.048  5703  5703 D AndroidRuntime: Shutting down VM
+12-13 23:33:18.259  5756  5756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:19.183  5756  5756 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:19.464  5756  5756 D AndroidRuntime: Shutting down VM
+12-13 23:33:23.342  5895  5895 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:33:24.486  5895  5895 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 23:33:24.656  5895  5895 D AndroidRuntime: Shutting down VM
+12-13 23:33:26.848  2006  2844 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e
+12-13 23:33:34.174  2006  2017 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:33:44.894  2006  4464 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e
+12-13 23:33:52.193  2006  4464 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:33:59.417  3584  3702 I python.stdout: 2026-12-13 23:33:59 update check ok (installed 2.6.17)
+12-13 23:34:02.804  3455  5124 W chromium: [WARNING:audio_sync_reader.cc(187)] ASR: No room in socket buffer.: Broken pipe (32)
+12-13 23:34:02.882  2006  2304 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e
+12-13 23:34:10.202  2006  2989 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:34:16.257  3584  3584 I MCPlayer: the player is not in front (back): bringing it back
+12-13 23:34:20.889  2006  2407 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3455 clientId=android.media.AudioManager@f872bd9org.chromium.content.browser.AudioFocusDelegate@ebff99e
+12-13 23:34:38.743  1682  1682 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-13 23:34:39.127  1683  1683 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-13 23:34:44.123  2015  2015 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 23:34:44.138  2022  2022 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 23:34:50.563  2742  2742 I MCPlayer: start after android.intent.action.BOOT_COMPLETED
+12-13 23:34:51.153  2742  2742 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-13 23:34:51.401  2742  2742 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-13 23:34:51.543  1830  1847 I ActivityManager: Start proc 2839:com.android.chrome:sandboxed_process0/u0i0 for webview_service bg.mediagrup.mediacontrol.player/org.chromium.content.app.SandboxedProcessService0
+12-13 23:34:53.715  2775  2835 I python.stdout: mcplayer: player 2.6.17 (app 1.0.4) on Android API 28
+12-13 23:34:53.938  2775  2835 W python.stderr: 2026-12-13 23:34:53,937 INFO ScreenBridge Receiver 2.6.17 started (machine sb-e0707b7706904abba1703d84, linux-x86, renderer http://127.0.0.1:8765/)
+12-13 23:34:54.242  2775  3120 W python.stderr: 2026-12-13 23:34:54,242 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+12-13 23:34:54.344  2839  2877 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-13 23:34:56.677  3075  3129 W droid.apps.map: Verification of void org.chromium.net.impl.CronetLibraryLoader.a() took 165.002ms
+12-13 23:34:57.074  1830  1847 I ActivityManager: Start proc 3359:com.android.chrome/u0a73 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-13 23:35:01.883  2775  3117 W python.stderr: 2026-12-13 23:35:01,882 INFO display control: none
+12-13 23:35:03.162  1830  3550 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/2742 clientId=android.media.AudioManager@ad1b2d3org.chromium.content.browser.AudioFocusDelegate@1f79e10 callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:35:13.806  1830  4029 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/2742 clientId=android.media.AudioManager@ad1b2d3org.chromium.content.browser.AudioFocusDelegate@1f79e10
+12-13 23:35:21.163  1830  4348 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/2742 clientId=android.media.AudioManager@ad1b2d3org.chromium.content.browser.AudioFocusDelegate@1f79e10 callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:35:31.855  1830  4348 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/2742 clientId=android.media.AudioManager@ad1b2d3org.chromium.content.browser.AudioFocusDelegate@1f79e10
+12-13 23:35:38.395  4728  4728 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 23:35:38.613  4728  4728 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 23:35:39.196  1830  4348 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/2742 clientId=android.media.AudioManager@ad1b2d3org.chromium.content.browser.AudioFocusDelegate@1f79e10 callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-13 23:35:39.898  4728  4728 D AndroidRuntime: Shutting down VM
+12-13 23:35:49.874  1830  4017 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/2742 clientId=android.media.AudioManager@ad1b2d3org.chromium.content.browser.AudioFocusDelegate@1f79e10
