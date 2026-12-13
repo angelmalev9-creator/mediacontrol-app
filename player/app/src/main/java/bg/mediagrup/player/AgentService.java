@@ -3,6 +3,8 @@ package bg.mediagrup.player;
 import android.app.Notification;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
@@ -80,7 +82,7 @@ public class AgentService extends Service {
             copyBundle();
             if (!Python.isStarted()) Python.start(new AndroidPlatform(this));
             PyObject m = Python.getInstance().getModule("mcplayer");
-            code = m.callAttr("run", getFilesDir().getAbsolutePath(), BuildConfig.VERSION_NAME, debugServer(), Build.VERSION.SDK_INT).toInt();
+            code = m.callAttr("run", getFilesDir().getAbsolutePath(), BuildConfig.VERSION_NAME, debugServer(), Build.VERSION.SDK_INT, this).toInt();
             Log.w(Local.TAG, "agent stopped (" + code + "); the player restarts");
         } catch (Throwable t) {
             Log.e(Local.TAG, "agent failed", t);
@@ -91,6 +93,25 @@ public class AgentService extends Service {
         Local.startAgent(this, "restart");
         SystemClock.sleep(300);
         Process.killProcess(Process.myPid());
+    }
+
+    public boolean canRebootDevice() {
+        try {
+            DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
+            return dpm != null && dpm.isDeviceOwnerApp(getPackageName())
+                    && dpm.isAdminActive(new ComponentName(this, RebootAdminReceiver.class));
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    public void rebootDevice() {
+        if (!canRebootDevice()) throw new SecurityException("Device Owner is required");
+        getSystemService(DevicePolicyManager.class).reboot(new ComponentName(this, RebootAdminReceiver.class));
+    }
+
+    public long bootEpochSeconds() {
+        return (System.currentTimeMillis() - SystemClock.elapsedRealtime()) / 1000L;
     }
 
     /** The player code that came with this APK (assets/receiver.zip) → files/receiver-bundled.zip, once per APK. */
