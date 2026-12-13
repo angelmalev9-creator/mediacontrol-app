@@ -54,7 +54,7 @@ public class PlayerActivity extends Activity {
     private String shown = "";
     private long missingSince = 0, lastReload = 0, backAt = 0, tapAt = 0;
     private int backs = 0, taps = 0;
-    private boolean leaving = false, inMaintenance = false;
+    private boolean leaving = false, inMaintenance = false, resumed = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -161,6 +161,7 @@ public class PlayerActivity extends Activity {
 
     private void onStatus(String s) {
         long now = System.currentTimeMillis();
+        if (resumed) Local.writeUi(this, "front", now);       // the watchdog sees that the screen is alive
         if (s == null) {
             if (missingSince == 0) missingSince = now;
             if (now - missingSince > 20000) {
@@ -230,6 +231,7 @@ public class PlayerActivity extends Activity {
             io.execute(() -> Local.http("POST", "/local/maintenance", "{\"on\":false}", 3000));   // back from maintenance
         }
         leaving = false;
+        resumed = true;
         Local.writeUi(this, "front", System.currentTimeMillis());
         if (web != null) web.onResume();
     }
@@ -237,6 +239,7 @@ public class PlayerActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        resumed = false;
         if (!leaving) Local.writeUi(this, "back", System.currentTimeMillis());
     }
 

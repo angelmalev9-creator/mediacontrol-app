@@ -80,7 +80,7 @@ public class AgentService extends Service {
             copyBundle();
             if (!Python.isStarted()) Python.start(new AndroidPlatform(this));
             PyObject m = Python.getInstance().getModule("mcplayer");
-            code = m.callAttr("run", getFilesDir().getAbsolutePath(), BuildConfig.VERSION_NAME, debugServer()).toInt();
+            code = m.callAttr("run", getFilesDir().getAbsolutePath(), BuildConfig.VERSION_NAME, debugServer(), Build.VERSION.SDK_INT).toInt();
             Log.w(Local.TAG, "agent stopped (" + code + "); the player restarts");
         } catch (Throwable t) {
             Log.e(Local.TAG, "agent failed", t);
@@ -130,7 +130,8 @@ public class AgentService extends Service {
             long now = System.currentTimeMillis();
             if (ui != null) {
                 long t = Long.parseLong(ui[1]);
-                if (("back".equals(ui[0]) && now - t > 45000) || ("out".equals(ui[0]) && now > t)) {
+                // back: left the screen; out: the maintenance exit is over; front not renewed (every ≤15 s): the screen's process died
+                if (("back".equals(ui[0]) && now - t > 45000) || ("out".equals(ui[0]) && now > t) || ("front".equals(ui[0]) && now - t > 90000)) {
                     Log.i(Local.TAG, "the player is not in front (" + ui[0] + "): bringing it back");
                     Local.writeUi(this, "back", now);
                     Local.startPlayer(this, "watchdog");

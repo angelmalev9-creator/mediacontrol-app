@@ -205,19 +205,19 @@ def _updater(app, data, stop):
             return
 
 
-def run(files_dir, app_version='', debug_server=''):
+def run(files_dir, app_version='', debug_server='', sdk=0):
     app = os.path.join(files_dir, 'app')
     data = os.path.join(files_dir, 'data')
     version = install_bundled(app, os.path.join(files_dir, 'receiver-bundled.zip'))
     configure(data, debug_server or '')
     os.environ.setdefault('SCREENBRIDGE_DATA', data)
-    os.environ['MEDIACONTROL_APP'] = 'android-%s' % (app_version or '?')
+    os.environ['MEDIACONTROL_APP'] = 'android-%s (API %s)' % (app_version or '?', sdk or '?')
     if app not in sys.path:
         sys.path.insert(0, app)
     _quiet_signals()
     import sbagent
     _android_tls(sbagent)
-    _say('player %s (app %s) on Android API %s' % (sbagent.VERSION, app_version, getattr(sys, 'getandroidapilevel', lambda: '?')()))
+    _say('player %s (app %s) on Android API %s' % (sbagent.VERSION, app_version, sdk or '?'))
     stop = threading.Event()
     threading.Thread(target=_updater, args=(app, data, stop), name='updater', daemon=True).start()
     try:

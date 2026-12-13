@@ -32,6 +32,7 @@ front() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivit
 logs() {
   adb logcat -d | grep -E "MCPlayer|mcplayer|python|screenbridge|AndroidRuntime|FATAL|chromium|ActivityTaskManager: (START|Background)|BackgroundActivityStart" \
     | tail -600 >> "$OUT/$KIND-logcat.txt"
+  adb logcat -d -b main,system,crash 2>/dev/null | gzip -c > "$OUT/$KIND-logcat-full-$1.txt.gz"
   adb shell run-as $PKG cat files/data/logs/agent.log > "$OUT/$KIND-agent.log" 2>/dev/null
   adb shell run-as $PKG cat files/data/logs/update.log > "$OUT/$KIND-update.log" 2>/dev/null
 }
@@ -47,6 +48,9 @@ adb install -r apk/player-debug.apk > "$OUT/$KIND-install.txt" 2>&1
 check "инсталиране" "grep -q Success $OUT/$KIND-install.txt" "$(tail -2 $OUT/$KIND-install.txt)"
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow                     # „Показване върху други приложения“
+adb shell appops write-settings >/dev/null 2>&1                         # (кара Android да го запише веднага — иначе до 30 мин.)
+adb shell settings put secure immersive_mode_confirmations confirmed    # без съобщението „Viewing full screen“ (на живо — веднъж)
+echo "SAW: $(adb shell appops get $PKG SYSTEM_ALERT_WINDOW | tr -d '\r')" | tee -a "$REPORT"
 adb logcat -c
 T0=$(date +%s)
 adb shell am start -n $ACT --es server http://10.0.2.2:18080 --ez insecure true >/dev/null
@@ -56,6 +60,7 @@ S=$(st); V=$(echo "$S" | js "d.get('version')"); P=$(echo "$S" | js "d.get('pair
 echo "плейърът отговори след $(( $(date +%s) - T0 )) с: $V, paired $P, $(echo "$S" | js "d.get('server')")" | tee -a "$REPORT"
 check "плейърът (Python) тръгна, 2.6.17, още не е свързан" '[ "$V" = 2.6.17 ] && [ "$P" = False ]'
 sleep 6
+adb shell ps -A | grep -i mediacontrol > "$OUT/$KIND-ps.txt"; adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" >> "$OUT/$KIND-ps.txt"
 shot 1-pair; page 1-pair
 check "екранът показва страницата за свързване" '[ "$(url 1-pair)" = http://127.0.0.1:8765/pair ]'
 
@@ -85,7 +90,7 @@ for i in $(seq 1 60); do hits | js "d.get('events')" | grep -q vid1 && break; sl
 check "доклад: видеото е изиграно (event vid1)" 'hits | js "d.get(\"events\")" | grep -q vid1' "$(hits | js "d.get('events')")"
 RH=$(st | js "(d.get('renderer') or {}).get('last_health') is not None")
 check "страницата докладва (renderer health)" '[ "$RH" = True ]'
-check "LAN управление на дисплея: os android" 'hits | grep -q "\"os\": \"android\""'
+check "LAN управление на дисплея: os android" '[ "$(hits | js "(d.get(\"caps\") or {}).get(\"os\")")" = android ]'
 check "без срив (FATAL)" '! adb logcat -d | grep -q "FATAL EXCEPTION"'
 
 # поддръжка: Назад ×5 → менюто
@@ -105,7 +110,7 @@ shot 7-back-front
 # обновяване: проверката към mediagrup.bg (TLS с корените на Android)
 for i in $(seq 1 60); do adb shell run-as $PKG cat files/data/logs/update.log 2>/dev/null | grep -q 'update check' && break; sleep 2; done
 check "проверка за нова версия в mediagrup.bg (TLS)" 'adb shell run-as $PKG cat files/data/logs/update.log 2>/dev/null | grep -q "update check ok"' "$(adb shell run-as $PKG cat files/data/logs/update.log 2>/dev/null | tail -3)"
-logs
+logs before-reboot
 HB=$(hits | js "d.get('heartbeats')")
 
 # рестарт на устройството (спиране на тока) → тръгва сам, свързан, без пипане
@@ -120,7 +125,8 @@ for i in $(seq 1 30); do [ "$(hits | js "d.get('heartbeats')")" -gt "$HB" ] 2>/d
 check "след рестарт: пак докладва на панела" '[ "$(hits | js "d.get(\"heartbeats\")")" -gt "$HB" ]'
 sleep 15; page 9-after-reboot; shot 9-after-reboot
 check "след рестарт: показва съдържанието" '[ "$(url 9-after-reboot)" = http://127.0.0.1:8765/ ]'
-logs
+echo "SAW след рестарт: $(adb shell appops get $PKG SYSTEM_ALERT_WINDOW | tr -d '\r')" | tee -a "$REPORT"
+logs end
 hits > "$OUT/$KIND-hits.json"
 echo "RESULT $KIND: $OK ok, $BAD fail" | tee -a "$REPORT"
 [ $BAD -eq 0 ]

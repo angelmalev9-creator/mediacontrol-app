@@ -101,6 +101,8 @@ class H(BaseHTTPRequestHandler):
         if path == '/api/player/display':
             with lock:
                 hits['display'].append({'caps': body.get('caps'), 'at': time.time()})
+                if body.get('caps'):
+                    hits['caps'] = body.get('caps')
                 hits['display'] = hits['display'][-5:]
             return self.out(200, {'driver': 'none', 'options': {}, 'rev': 0, 'commands': [], 'poll': 30})
         if path == '/api/player/event':
