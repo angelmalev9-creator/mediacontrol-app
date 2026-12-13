@@ -42,6 +42,9 @@ python3 player/ci/mockpanel.py 18080 media > "$OUT/$KIND-mock.log" 2>&1 &
 wait_boot
 adb shell settings put global window_animation_scale 0 >/dev/null 2>&1
 adb shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
+# Android TV емулаторът обновява Google Play services веднага след пускане — тогава Android спира и приложенията с
+# WebView (зависят от шрифтовете на GMS). Пазачът ги връща, но проверката изчаква обновяването да мине.
+[ "$KIND" = tv ] && sleep 120
 API=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 echo "API $API, $(adb shell getprop ro.product.cpu.abi | tr -d '\r'), WebView $(adb shell dumpsys webviewupdate | grep -m1 -o 'Current WebView package.*' )" | tee -a "$REPORT"
 adb install -r apk/player-debug.apk > "$OUT/$KIND-install.txt" 2>&1
