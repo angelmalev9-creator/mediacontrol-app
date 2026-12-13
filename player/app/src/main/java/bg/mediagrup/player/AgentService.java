@@ -131,7 +131,7 @@ public class AgentService extends Service {
             if (ui != null) {
                 long t = Long.parseLong(ui[1]);
                 // back: left the screen; out: the maintenance exit is over; front not renewed (every ≤15 s): the screen's process died
-                if (("back".equals(ui[0]) && now - t > 45000) || ("out".equals(ui[0]) && now > t) || ("front".equals(ui[0]) && now - t > 90000)) {
+                if (("back".equals(ui[0]) && now - t > 45000) || ("out".equals(ui[0]) && now > t) || ("front".equals(ui[0]) && now - t > 60000)) {
                     Log.i(Local.TAG, "the player is not in front (" + ui[0] + "): bringing it back");
                     Local.writeUi(this, "back", now);
                     Local.startPlayer(this, "watchdog");

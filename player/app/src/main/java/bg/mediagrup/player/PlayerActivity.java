@@ -97,6 +97,7 @@ public class PlayerActivity extends Activity {
         web.setBackgroundColor(Color.BLACK);
         web.setVisibility(View.INVISIBLE);
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        if (Build.VERSION.SDK_INT >= 26) web.setDefaultFocusHighlightEnabled(false);   // no green frame after a key press
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -198,7 +199,7 @@ public class PlayerActivity extends Activity {
             web.reload();
         }
         if (paired) askAutostart();
-        h.postDelayed(this::tick, shown.isEmpty() ? 2000 : 15000);
+        h.postDelayed(this::tick, shown.isEmpty() ? 2000 : paired ? 15000 : 3000);   // not paired yet: see the pairing at once
     }
 
     // ------------------------------------------------------------------ full screen

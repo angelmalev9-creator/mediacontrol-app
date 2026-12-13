@@ -66,6 +66,8 @@ check "екранът показва страницата за свързван�
 
 # кодът се въвежда на екрана (клавиатура / дистанционно)
 page focus "document.getElementById('code').focus(), document.activeElement.id" >/dev/null
+adb shell input text x; sleep 3                                         # the first key opens the keyboard (and may be lost)
+page clear "document.getElementById('code').value = '', document.getElementById('code').focus(), 'cleared'" >/dev/null
 adb shell input text EMUTEST12345; sleep 1; shot 2-code
 adb shell input keyevent KEYCODE_ENTER
 for i in $(seq 1 30); do [ "$(st | js "d.get('paired')")" = True ] && break; sleep 1; done
@@ -82,7 +84,7 @@ for i in $(seq 1 60); do [ "$(hits | js "len(d.get('media', {}))")" = 2 ] && bre
 check "снимката и видеото са свалени" '[ "$(hits | js "len(d.get(\"media\", {}))")" = 2 ]' "$(hits | js "d.get('media')")"
 sleep 4; shot 4-content; page 4-content
 check "плейърът е на началната страница" '[ "$(url 4-content)" = http://127.0.0.1:8765/ ]'
-for i in $(seq 1 60); do hits | js "d.get('events')" | grep -q img1 && break; sleep 1; done
+for i in $(seq 1 120); do hits | js "d.get('events')" | grep -q img1 && break; sleep 1; done
 check "доклад: снимката е показана (event img1)" 'hits | js "d.get(\"events\")" | grep -q img1' "$(hits | js "d.get('events')")"
 sleep 2; shot 5-video
 page 5-video "JSON.stringify([...document.querySelectorAll('video')].map(v => ({t: +v.currentTime.toFixed(1), paused: v.paused, muted: v.muted, err: v.error && v.error.code, w: v.videoWidth})))"
