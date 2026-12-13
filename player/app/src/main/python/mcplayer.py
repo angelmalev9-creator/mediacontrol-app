@@ -205,7 +205,7 @@ def _updater(app, data, stop):
             return
 
 
-def run(files_dir, app_version='', debug_server='', sdk=0):
+def run(files_dir, app_version='', debug_server='', sdk=0, android_service=None):
     app = os.path.join(files_dir, 'app')
     data = os.path.join(files_dir, 'data')
     version = install_bundled(app, os.path.join(files_dir, 'receiver-bundled.zip'))
@@ -217,6 +217,8 @@ def run(files_dir, app_version='', debug_server='', sdk=0):
     _quiet_signals()
     import sbagent
     _android_tls(sbagent)
+    import android_reboot
+    android_reboot.install(sbagent, android_service)
     _say('player %s (app %s) on Android API %s' % (sbagent.VERSION, app_version, sdk or '?'))
     stop = threading.Event()
     threading.Thread(target=_updater, args=(app, data, stop), name='updater', daemon=True).start()
