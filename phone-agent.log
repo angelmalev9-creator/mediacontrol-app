@@ -1,0 +1,13 @@
+2026-12-20 14:59:58,018 INFO ScreenBridge Receiver 2.6.17 started (machine sb-19832c6140ae46e4902d8a5f, linux-x86, renderer http://127.0.0.1:8765/)
+2026-12-20 14:59:58,019 WARNING device is not paired yet; run: sbagent.py pair <REGISTRATION_CODE>
+2026-12-20 15:00:19,217 INFO paired from the screen as 'Емулатор Android'
+2026-12-20 15:00:19,279 INFO new manifest: 2 media item(s), 2 to download
+2026-12-20 15:00:19,323 INFO content activated (60a09d729b) — 2 file(s) play from the panel until they are downloaded
+2026-12-20 15:00:19,445 INFO media img1 cached (15715 bytes)
+2026-12-20 15:00:20,323 INFO media vid1 cached (878734 bytes)
+2026-12-20 15:00:26,071 INFO display control: none
+2026-12-20 15:00:28,223 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+2026-12-20 15:02:35,259 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+2026-12-20 15:02:35,372 INFO ScreenBridge Receiver 2.6.22 started (machine sb-19832c6140ae46e4902d8a5f, linux-x86, renderer http://127.0.0.1:8765/)
+2026-12-20 15:02:43,126 INFO display control: none
+2026-12-20 15:04:04,959 WARNING reported update: Android управлява виртуалната памет сам (само отчет) — активен: 1856 MB; свободен диск: 4683 MB; целеви минимум: 4096 MB.
