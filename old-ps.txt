@@ -1,0 +1,3 @@
+u0_a86        3858  1897 3906296 154284 0                   0 S bg.mediagrup.mediacontrol.player
+u0_a86        3890  1897 3853032 118992 0                   0 S bg.mediagrup.mediacontrol.player:agent
+    mResumedActivity: ActivityRecord{d4610b6 u0 bg.mediagrup.mediacontrol.player/bg.mediagrup.player.PlayerActivity t6}

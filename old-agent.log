@@ -1,0 +1,12 @@
+2026-12-20 14:59:07,235 INFO ScreenBridge Receiver 2.6.17 started (machine sb-bd9ba47da4484e3a863b2f3b, linux-x86, renderer http://127.0.0.1:8765/)
+2026-12-20 14:59:07,236 WARNING device is not paired yet; run: sbagent.py pair <REGISTRATION_CODE>
+2026-12-20 14:59:22,613 INFO paired from the screen as 'Емулатор Android'
+2026-12-20 14:59:22,619 INFO new manifest: 2 media item(s), 2 to download
+2026-12-20 14:59:22,622 INFO content activated (60a09d729b) — 2 file(s) play from the panel until they are downloaded
+2026-12-20 14:59:22,630 INFO media img1 cached (15715 bytes)
+2026-12-20 14:59:22,732 INFO media vid1 cached (878734 bytes)
+2026-12-20 14:59:25,231 INFO display control: none
+2026-12-20 14:59:27,472 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+2026-12-20 15:01:09,875 INFO ScreenBridge Receiver 2.6.22 started (machine sb-bd9ba47da4484e3a863b2f3b, linux-x86, renderer http://127.0.0.1:8765/)
+2026-12-20 15:01:09,975 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+2026-12-20 15:01:17,880 INFO display control: none
