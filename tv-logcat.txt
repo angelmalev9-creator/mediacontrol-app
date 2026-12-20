@@ -1,0 +1,133 @@
+12-20 15:01:43.366   465   757 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=bg.mediagrup.mediacontrol.player/bg.mediagrup.player.PlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-20 15:01:43.577  4264  4264 I MCPlayer: debug server http://10.0.2.2:18080|1
+12-20 15:01:43.755  4286  4286 W agent   : type=1400 audit(0.0:34): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/zlib.cpython-311.so" dev="dm-38" ino=319866 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:01:43.947  4286  4286 W agent   : type=1400 audit(0.0:36): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_ctypes.cpython-311.so" dev="dm-38" ino=319870 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:01:43.947  4286  4286 W agent   : type=1400 audit(0.0:37): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_struct.cpython-311.so" dev="dm-38" ino=319863 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:01:43.967  4286  4286 W agent   : type=1400 audit(0.0:38): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_bz2.cpython-311.so" dev="dm-38" ino=319883 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:01:44.149   465   513 I ActivityManager: Start proc 4353:com.google.android.webview:webview_service/u0a93 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-20 15:01:44.251   465   513 I ActivityManager: Start proc 4371:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {bg.mediagrup.mediacontrol.player/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 15:01:44.291  4371  4371 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 15:01:44.300  4286  4307 I python.stdout: mcplayer: installing the bundled player 2.6.17 (had none)
+12-20 15:01:44.462   465   513 I ActivityManager: Start proc 4423:com.google.android.webview:webview_apk/u0a93 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-20 15:01:44.687  4286  4307 I python.stdout: mcplayer: player 2.6.17 (app 1.0.6) on Android API 34
+12-20 15:01:44.729  4286  4307 W python.stderr: 2026-12-20 15:01:44,728 INFO ScreenBridge Receiver 2.6.17 started (machine sb-7dbce63953494c6fb4504945, linux-x86, renderer http://127.0.0.1:8765/)
+12-20 15:01:44.730  4286  4307 W python.stderr: 2026-12-20 15:01:44,730 WARNING device is not paired yet; run: sbagent.py pair <REGISTRATION_CODE>
+12-20 15:01:44.766  4423  4448 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle.apk-stable-567263631:48)
+12-20 15:01:46.797  4371  4493 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-20 15:01:46.797  4371  4493 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-20 15:01:46.810  4371  4493 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-20 15:01:46.810  4371  4493 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-20 15:01:59.436  4286  4497 W python.stderr: 2026-12-20 15:01:59,435 INFO paired from the screen as 'Емулатор Android'
+12-20 15:01:59.442  4286  4465 W python.stderr: 2026-12-20 15:01:59,442 INFO new manifest: 2 media item(s), 2 to download
+12-20 15:01:59.444  4286  4465 W python.stderr: 2026-12-20 15:01:59,444 INFO content activated (60a09d729b) — 2 file(s) play from the panel until they are downloaded
+12-20 15:01:59.451  4286  4466 W python.stderr: 2026-12-20 15:01:59,451 INFO media img1 cached (15715 bytes)
+12-20 15:01:59.471  4286  4466 W python.stderr: 2026-12-20 15:01:59,471 INFO media vid1 cached (878734 bytes)
+12-20 15:02:02.734  4286  4469 W python.stderr: 2026-12-20 15:02:02,733 INFO display control: none
+12-20 15:02:04.773  4286  4470 W python.stderr: 2026-12-20 15:02:04,773 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+12-20 15:02:09.543   465  2901 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:20.158   465  2901 I MediaFocusControl: abandonAudioFocus() from uid/pid 10122/4264 clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee
+12-20 15:02:22.936  4664  4664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:02:22.939  4664  4664 I AndroidRuntime: Using default boot image
+12-20 15:02:22.939  4664  4664 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:02:22.980  4664  4664 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:02:23.022  4664  4664 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:02:24.059  4664  4664 D AndroidRuntime: Shutting down VM
+12-20 15:02:27.196   465   503 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.tvlauncher/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-20 15:02:27.554   465  1126 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:39.084   465  2885 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:39.086  4286  4576 W python.stderr: 2026-12-20 15:02:39,086 WARNING renderer: zone zone-main: video stalled at 0.0s (1)
+12-20 15:02:39.086  4286  4576 W python.stderr: 2026-12-20 15:02:39,086 WARNING reported player: Грешка в плейъра: zone zone-main: video stalled at 0.0s (1)
+12-20 15:02:41.082   465  2901 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:43.082   465  2901 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:43.086  4264  4725 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-20 15:02:45.082   465  3065 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:47.082   465  3065 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:47.086  4264  4725 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-20 15:02:49.082   465  3065 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:51.082   465  3065 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:53.082   465  3065 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:02:54.873   465  2901 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:03:13.792  4286  4286 I MCPlayer: the player is not in front (back): bringing it back
+12-20 15:03:13.794   465  2901 W ActivityTaskManager: Background activity start for bg.mediagrup.mediacontrol.player allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-20 15:03:13.797   465  2901 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=bg.mediagrup.mediacontrol.player/bg.mediagrup.player.PlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_SAW_PERMISSION) result code=2
+12-20 15:03:14.744   465  2901 I MediaFocusControl: abandonAudioFocus() from uid/pid 10122/4264 clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee
+12-20 15:03:15.767  4286  4455 I python.stdout: 2026-12-20 15:03:15 update 2.6.17 -> 2.6.22
+12-20 15:03:22.131   465   500 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/4264 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@8996e69org.chromium.content.browser.AudioFocusDelegate@72e30ee callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:03:22.487  4286  4455 I python.stdout: 2026-12-20 15:03:22 installed 2.6.22; the player restarts itself within a minute
+12-20 15:03:22.488  4286  4455 I python.stdout: 2026-12-20 15:03:22 update check ok (installed 2.6.22)
+12-20 15:03:35.175   319   319 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-20 15:03:35.178   319   319 I AndroidRuntime: Using default boot image
+12-20 15:03:35.178   319   319 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:03:35.419   319   319 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:03:36.522   319   319 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:03:39.431   712   712 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-20 15:03:39.493   498   498 I ActivityTaskManager: START u0 {flg=0x840000 cmp=com.android.systemui/.sensorprivacy.television.TvSensorPrivacyChangedActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-20 15:03:39.494   498   498 I ActivityTaskManager: START u0 {flg=0x840000 cmp=com.android.systemui/.sensorprivacy.television.TvSensorPrivacyChangedActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-20 15:03:39.495   498   498 I ActivityTaskManager: START u0 {flg=0x840000 cmp=com.android.systemui/.sensorprivacy.television.TvSensorPrivacyChangedActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-20 15:03:39.496   498   498 I ActivityTaskManager: START u0 {flg=0x840000 cmp=com.android.systemui/.sensorprivacy.television.TvSensorPrivacyChangedActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-20 15:03:39.543   498   498 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.tv.settings/.system.FallbackHome (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-20 15:03:43.878   498   512 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.tvlauncher/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-20 15:03:44.836  1403  1403 I MCPlayer: start after android.intent.action.BOOT_COMPLETED
+12-20 15:03:44.859   498  1207 W ActivityTaskManager: Background activity start for bg.mediagrup.mediacontrol.player allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-20 15:03:44.868   498  1207 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=bg.mediagrup.mediacontrol.player/bg.mediagrup.player.PlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-20 15:03:45.525  1495  1495 W agent   : type=1400 audit(0.0:8): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/zlib.cpython-311.so" dev="dm-38" ino=319866 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:45.949  1495  1495 W agent   : type=1400 audit(0.0:10): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_ctypes.cpython-311.so" dev="dm-38" ino=319870 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:45.953  1495  1495 W agent   : type=1400 audit(0.0:11): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_struct.cpython-311.so" dev="dm-38" ino=319863 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:45.977  1495  1495 W agent   : type=1400 audit(0.0:12): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_bz2.cpython-311.so" dev="dm-38" ino=319883 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:45.981  1495  1495 W agent   : type=1400 audit(0.0:13): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_lzma.cpython-311.so" dev="dm-38" ino=319867 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:46.013  1495  1495 W agent   : type=1400 audit(0.0:14): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/math.cpython-311.so" dev="dm-38" ino=319796 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:46.017  1495  1495 W agent   : type=1400 audit(0.0:15): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_datetime.cpython-311.so" dev="dm-38" ino=319884 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:46.137  1495  1495 W agent   : type=1400 audit(0.0:16): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/bootstrap-native/x86/_random.cpython-311.so" dev="dm-38" ino=319865 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:46.169   498   525 I ActivityManager: Start proc 1962:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {bg.mediagrup.mediacontrol.player/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 15:03:46.382  1962  1962 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 15:03:46.550   498   556 I ActivityTaskManager: START u0 {cmp=com.google.android.tvlauncher/.dialog.ShowDialogsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10077 (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
+12-20 15:03:46.569   498   525 I ActivityManager: Start proc 2024:com.google.android.webview:webview_service/u0a93 for service {com.google.android.webview/org.chromium.android_webview.services.ComponentsProviderService}
+12-20 15:03:46.983  1495  1711 I python.stdout: mcplayer: player 2.6.22 (app 1.0.6) on Android API 34
+12-20 15:03:47.345  1495  1495 W agent   : type=1400 audit(0.0:32): avc:  granted  { execute } for  path="/data/data/bg.mediagrup.mediacontrol.player/files/chaquopy/AssetFinder/stdlib-x86/unicodedata.cpython-311.so" dev="dm-38" ino=320505 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file app=bg.mediagrup.mediacontrol.player
+12-20 15:03:47.670  1495  1711 W python.stderr: 2026-12-20 15:03:47,670 INFO ScreenBridge Receiver 2.6.22 started (machine sb-7dbce63953494c6fb4504945, linux-x86, renderer http://127.0.0.1:8765/)
+12-20 15:03:48.025  1495  2254 W python.stderr: 2026-12-20 15:03:48,023 INFO instant command channel not available (server answered HTTP/1.1 404 Not Found); heartbeat polling is used
+12-20 15:03:55.414  1088  2782 W chromium: [FTL:1088:2782:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:55.414  1088  2782 W chromium: "assistant.api.events.RecognitionEvent" from publisher "InitializeInternal"
+12-20 15:03:55.417  1495  2252 W python.stderr: 2026-12-20 15:03:55,417 INFO display control: none
+12-20 15:03:56.145  1088  2782 W chromium: [FTL:1088:2782:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.145  1088  2782 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-20 15:03:56.153  1088  2782 W chromium: [FTL:1088:2782:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.153  1088  2782 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-20 15:03:56.153  1088  2782 W chromium: [FTL:1088:2782:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.153  1088  2782 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-20 15:03:56.156  1088  2788 W chromium: [FTL:1088:2788:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.156  1088  2788 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-20 15:03:56.156  1088  2788 W chromium: [FTL:1088:2788:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.156  1088  2788 W chromium: "assistant.api.events.ConversationEvent" from publisher "ActivityManagerImpl"
+12-20 15:03:56.158  1088  2782 W chromium: [FTL:1088:2782:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.158  1088  2782 W chromium: "assistant.api.events.MetricEvent" from publisher "UmaMetricsForwarder"
+12-20 15:03:56.264  1088  2788 W chromium: [FTL:1088:2788:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.264  1088  2788 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-20 15:03:56.427  1088  2782 W chromium: [FTL:1088:2782:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.427  1088  2782 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-20 15:03:56.677  1088  2788 E chromium: [FTL:1088:2788:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-20 15:03:56.677  1088  2788 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-20 15:03:56.677  1088  2788 E chromium: by "DelegatingActionExecutor"
+12-20 15:03:56.677  1088  2788 W chromium: [FTL:1088:2788:WARNING:action_processor.cc(197)] Failed to find
+12-20 15:03:56.677  1088  2788 W chromium: |conversation_id| for |interaction_id|: 0
+12-20 15:03:56.677  1088  2788 W chromium: [FTL:1088:2788:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.677  1088  2788 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-20 15:03:56.677  1088  2788 W chromium: [FTL:1088:2788:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.677  1088  2788 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-20 15:03:56.677  1088  2788 W chromium: [FTL:1088:2788:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.677  1088  2788 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-20 15:03:56.678  1088  2794 W chromium: [FTL:1088:2794:WARNING:publisher.cc(33)] No subscribers for event
+12-20 15:03:56.678  1088  2794 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-20 15:04:11.865   498  2429 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/1403 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@3d329d2org.chromium.content.browser.AudioFocusDelegate@212faa3 callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:04:35.156  1495  1495 I MCPlayer: the player is not in front (back): bringing it back
+12-20 15:04:35.158   498   511 W ActivityTaskManager: Background activity start for bg.mediagrup.mediacontrol.player allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-20 15:04:35.161   498   511 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=bg.mediagrup.mediacontrol.player/bg.mediagrup.player.PlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_SAW_PERMISSION) result code=2
+12-20 15:04:36.681   498  1018 I MediaFocusControl: abandonAudioFocus() from uid/pid 10122/1403 clientId=android.media.AudioManager@3d329d2org.chromium.content.browser.AudioFocusDelegate@212faa3
+12-20 15:04:37.405  3018  3018 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:04:37.409  3018  3018 I AndroidRuntime: Using default boot image
+12-20 15:04:37.409  3018  3018 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:04:37.474  3018  3018 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:04:37.501  3018  3018 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:04:38.535  3018  3018 D AndroidRuntime: Shutting down VM
+12-20 15:04:43.972   498  1404 I MediaFocusControl: requestAudioFocus() from uid/pid 10122/1403 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@3d329d2org.chromium.content.browser.AudioFocusDelegate@212faa3 callingPack=bg.mediagrup.mediacontrol.player req=1 flags=0x0 sdk=35
+12-20 15:04:54.623   498   511 I MediaFocusControl: abandonAudioFocus() from uid/pid 10122/1403 clientId=android.media.AudioManager@3d329d2org.chromium.content.browser.AudioFocusDelegate@212faa3

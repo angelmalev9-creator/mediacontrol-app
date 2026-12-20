@@ -1,0 +1,6 @@
+1-pair: {"url":"http://127.0.0.1:8765/pair","title":"Медия Контрол — свързване","text":"▶ Свържи този екран В панела на Медия Контрол: Устройства → ＋ Добави устройство (или 🔑 Достъп на екрана) — там е кодът. Въведи го тук. Свържи Плейър 2.6.17 · sb-7dbce63953494c6fb4504945","native":false,"cls":"","errors":[]}
+focus: code
+clear: cleared
+4-content: {"url":"http://127.0.0.1:8765/","title":"ScreenBridge","text":"","native":false,"cls":"notranslate","errors":[]}
+5-video: [{"t":3.7,"paused":false,"muted":false,"err":null,"w":1280}]
+9-after-reboot: {"url":"http://127.0.0.1:8765/","title":"ScreenBridge","text":"","native":false,"cls":"notranslate","errors":[]}
