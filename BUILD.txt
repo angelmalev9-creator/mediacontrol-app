@@ -1,0 +1,1 @@
+run 6, commit 46a2fba5222be7c318d40670fa92e27cad453db4, version 1.0.6, receiver VERSION = '2.6.17', signed: yes
