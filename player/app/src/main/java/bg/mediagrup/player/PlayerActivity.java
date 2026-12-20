@@ -13,7 +13,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -29,7 +28,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 
 import org.json.JSONObject;
 
@@ -48,7 +46,7 @@ public class PlayerActivity extends Activity {
     private static final long OUT_MS = 10 * 60 * 1000L;
     private FrameLayout root;
     private WebView web;
-    private TextView splash;
+    private SplashView splash;
     private final Handler h = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private String shown = "";
@@ -67,11 +65,7 @@ public class PlayerActivity extends Activity {
         }
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        splash = new TextView(this);
-        splash.setTextColor(0xFFB9BAC2);
-        splash.setTextSize(22);
-        splash.setGravity(Gravity.CENTER);
-        splash.setText("Медия Контрол\nЗареждане на плейъра…");
+        splash = new SplashView(this);     // black, logo, dots: no text on the screen (states go to the log)
         root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         makeWeb();
@@ -128,7 +122,6 @@ public class PlayerActivity extends Activity {
                 if (r.isForMainFrame()) {
                     Log.w(Local.TAG, "page error " + e.getErrorCode() + " " + e.getDescription());
                     shown = "";
-                    splash.setText("Медия Контрол\nСвързване с плейъра…");
                     splash.setVisibility(View.VISIBLE);
                 }
             }
@@ -170,7 +163,6 @@ public class PlayerActivity extends Activity {
                 Local.startAgent(this, "no answer");
                 missingSince = now;
             }
-            if (shown.isEmpty()) splash.setText("Медия Контрол\nПлейърът тръгва…");
             h.postDelayed(this::tick, 2000);
             return;
         }
