@@ -16,6 +16,7 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -52,7 +53,7 @@ public class PlayerActivity extends Activity {
     private String shown = "";
     private long missingSince = 0, lastReload = 0, backAt = 0, tapAt = 0;
     private int backs = 0, taps = 0;
-    private boolean leaving = false, inMaintenance = false, resumed = false;
+    private boolean leaving = false, inMaintenance = false, resumed = false, webStarted = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -68,11 +69,26 @@ public class PlayerActivity extends Activity {
         splash = new SplashView(this);     // black, logo, dots: no text on the screen (states go to the log)
         root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
-        makeWeb();
         if (BuildConfig.DEBUG) debugIntent(getIntent());
-        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         Local.startAgent(this, "screen");
-        h.post(this::tick);
+        // the logo first: loading WebView takes a second or more on a TV box, so it starts after the first frame
+        root.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                root.getViewTreeObserver().removeOnPreDrawListener(this);
+                h.post(PlayerActivity.this::startWeb);
+                return true;
+            }
+        });
+        h.postDelayed(this::startWeb, 3000);                    // in case the window is not drawn (screen off)
+    }
+
+    private void startWeb() {
+        if (webStarted || isFinishing() || isDestroyed()) return;
+        webStarted = true;
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+        makeWeb();
+        tick();
     }
 
     @Override

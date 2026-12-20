@@ -57,7 +57,7 @@ echo "SAW: $(adb shell appops get $PKG SYSTEM_ALERT_WINDOW | tr -d '\r')" | tee 
 adb logcat -c
 T0=$(date +%s)
 adb shell am start -n $ACT --es server http://10.0.2.2:18080 --ez insecure true >/dev/null
-sleep 1; shot 0-splash                                                    # черно, логото и кръгчето, без текст
+sleep 1; shot 0a-splash; sleep 2; shot 0b-splash                           # черно, логото и кръгчето, без текст
 adb forward tcp:18765 tcp:8765 >/dev/null
 for i in $(seq 1 120); do [ -n "$(st)" ] && break; sleep 2; done
 S=$(st); V=$(echo "$S" | js "d.get('version')"); P=$(echo "$S" | js "d.get('paired')")
