@@ -91,5 +91,18 @@ if (which === 'ios') {
     must(s.includes('NSCameraUsageDescription'), 'Info.plist </dict>');
     return s;
   });
+  // Privacy manifest (native/ios/App/App/PrivacyInfo.xcprivacy): @capacitor/preferences и @capacitor/filesystem ползват
+  // API, за които Apple иска обявена причина. Файлът влиза в приложението само ако е в „Resources“ на Xcode проекта.
+  must(fs.existsSync(path.join(root, 'ios/App/App/PrivacyInfo.xcprivacy')), 'PrivacyInfo.xcprivacy');
+  edit('ios/App/App.xcodeproj/project.pbxproj', s => {
+    if (s.includes('PrivacyInfo.xcprivacy')) return s;
+    const REF = '4D43505249564143594D4631', BLD = '4D43505249564143594D4632';
+    const put = (re, line, what) => { must(re.test(s), 'project.pbxproj: ' + what); s = s.replace(re, m => m + line); };
+    put(/\/\* Begin PBXBuildFile section \*\/\n/, `\t\t${BLD} /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ${REF} /* PrivacyInfo.xcprivacy */; };\n`, 'PBXBuildFile');
+    put(/\/\* Begin PBXFileReference section \*\/\n/, `\t\t${REF} /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };\n`, 'PBXFileReference');
+    put(/\/\* App \*\/ = \{\s*isa = PBXGroup;\s*children = \(\n/, `\t\t\t\t${REF} /* PrivacyInfo.xcprivacy */,\n`, 'група App');
+    put(/isa = PBXResourcesBuildPhase;\s*buildActionMask = \d+;\s*files = \(\n/, `\t\t\t\t${BLD} /* PrivacyInfo.xcprivacy in Resources */,\n`, 'Resources');
+    return s;
+  });
 }
 console.log('native.mjs ' + which + ': готово');
