@@ -68,7 +68,51 @@ For Media Grup clients and partners. Sign up in the app or get an account from y
 дигитални екрани,реклама,digital signage,екран,телевизор,плейлист,график,меню,AI,банер,Медия Груп
 
 ## App Store — промо текст (до 170 знака)
-Купувай AI кредити направо от приложението и превърни всеки таблет или Android TV в рекламен екран.
+Следи екраните, качвай реклами и подреждай плейлисти направо от телефона. Или превърни таблета си в рекламен екран.
+
+## App Store — описание (BG)
+Без други платформи (Guideline 2.3.10) и без покупки, докато продуктите не са създадени и одобрени в App Store Connect.
+
+Медия Контрол е приложението на Медия Груп за рекламни и информационни екрани — в заведения, магазини, офиси и обществени места.
+
+УПРАВЛЕНИЕ ОТ ТЕЛЕФОНА
+• Виж кои екрани излъчват и кои са без връзка
+• Качи снимки и видео направо от телефона
+• Подреди плейлисти, канали и графици по часове и дни
+• Готови шаблони за заведения: менюта, празници, рождени дни, часовник и времето
+• Отчети колко пъти е показана всяка реклама
+
+AI ИЗОБРАЖЕНИЯ
+• Опиши рекламата с думи — изкуственият интелект я рисува в 2K или 4K
+• Рекламни банери с текст и твоето лого
+
+РЕЖИМ „ЕКРАН“
+• Таблетът или телефонът става рекламен екран за минути
+• Свързва се с код от панела — без кабели и компютър
+• Екранът не заспива и показва съдържанието на цял екран
+
+За клиенти и партньори на Медия Груп. Профилът се прави с регистрация в приложението или от администратора на вашата фирма.
+
+## App Store — description (EN)
+Media Control is the Media Grup app for advertising and information screens in venues, shops, offices and public places.
+
+MANAGE FROM YOUR PHONE
+• See which screens are playing and which are offline
+• Upload photos and videos straight from your phone
+• Arrange playlists, channels and schedules by hour and day
+• Ready-made venue templates: menus, holidays, birthdays, clock and weather
+• Reports of how many times each ad was shown
+
+AI IMAGES
+• Describe your ad in words — AI draws it in 2K or 4K
+• Advertising banners with your text and logo
+
+SCREEN MODE
+• Turn a tablet or phone into an advertising screen in minutes
+• Pairs with a code from the panel — no cables, no computer
+• The screen stays awake and plays full screen
+
+For Media Grup clients and partners. Sign up in the app or get an account from your company's administrator.
 
 ## Какво е новото — 1.0.0
 Първата версия на Медия Контрол: панелът, AI изображенията и режим „Екран“ в едно приложение.
