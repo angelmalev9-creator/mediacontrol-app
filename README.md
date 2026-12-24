@@ -20,7 +20,7 @@
 | Тайна | Какво |
 |---|---|
 | `ANDROID_KEYSTORE_PASSWORD` | парола на ключа за качване в Google Play (измисля се веднъж, пази се) |
-| `ASC_KEY_P8` | App Store Connect API ключ — цялото съдържание на `AuthKey_<ID>.p8` (по подразбиране ключът „GitHub Actions Upload“, ID 33CXCWV682) |
+| `ASC_KEY_P8` | App Store Connect API ключ — цялото съдържание на `AuthKey_<ID>.p8` (по подразбиране ключът „GitHub Actions“, роля Admin, ID 4TTC5W5J54) |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID` | само ако се ползва друг ключ |
 
 ## Файлове
