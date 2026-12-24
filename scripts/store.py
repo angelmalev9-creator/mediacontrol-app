@@ -110,6 +110,19 @@ def apply():
                 'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}})
         print('име и подзаглавие: %s — %s' % (loc, t['name']))
 
+    # права върху съдържанието и възрастова оценка
+    if CFG.get('contentRights'):
+        req('PATCH', '/apps/' + aid, {'data': {'type': 'apps', 'id': aid, 'attributes': {'contentRightsDeclaration': CFG['contentRights']}}})
+        print('права върху съдържанието: ' + CFG['contentRights'])
+    ar = req('GET', '/appInfos/%s/ageRatingDeclaration' % info['id'])['data']
+    if CFG.get('ageRating'):
+        unknown = [k for k in CFG['ageRating'] if k not in ar['attributes']]
+        if unknown:
+            print('::warning::Непознати въпроси за възраст: %s' % unknown)
+        ar = req('PATCH', '/ageRatingDeclarations/' + ar['id'], {'data': {'type': 'ageRatingDeclarations', 'id': ar['id'],
+            'attributes': {k: v for k, v in CFG['ageRating'].items() if k not in unknown}}})['data']
+    print('възраст: ' + json.dumps(ar['attributes'], sort_keys=True))
+
     # снимките
     lid = have[CFG['screenshotsLocale']]
     sets = {s['attributes']['screenshotDisplayType']: s['id'] for s in req('GET', '/appStoreVersionLocalizations/%s/appScreenshotSets?limit=50' % lid)['data']}
