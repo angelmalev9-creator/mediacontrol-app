@@ -1,0 +1,31 @@
+{
+  "bundleId": "bg.mediagrup.mediacontrol",
+  "version": "1.0.0",
+  "copyright": "2026 MEDIA GROUP EOOD",
+  "primaryCategory": "BUSINESS",
+  "secondaryCategory": "PRODUCTIVITY",
+  "privacyPolicyUrl": "https://mediagrup.bg/mediacontrol/app/privacy.html",
+  "supportUrl": "https://mediagrup.bg/",
+  "marketingUrl": "https://mediagrup.bg/",
+  "locales": {
+    "en-GB": {
+      "name": "Медия Контрол",
+      "subtitle": "Рекламни екрани под контрол",
+      "keywords": "дигитални,реклама,digital signage,телевизор,плейлист,график,меню,AI,банер,магазин,ресторант",
+      "promotionalText": "Следи екраните, качвай реклами и подреждай плейлисти направо от телефона. Или превърни таблета си в рекламен екран.",
+      "descriptionFrom": ["App Store — описание (BG)"]
+    },
+    "en-US": {
+      "name": "Media Control by Media Grup",
+      "subtitle": "Digital signage management",
+      "keywords": "advertising,screen,display,playlist,schedule,menu board,AI,banner,shop,restaurant,player,kiosk",
+      "promotionalText": "Check your screens, upload ads and arrange playlists straight from your phone. Or turn your tablet into an advertising screen.",
+      "descriptionFrom": ["App Store — description (EN)"]
+    }
+  },
+  "screenshotsLocale": "en-GB",
+  "screenshots": {
+    "APP_IPHONE_67": ["iphone-1-nachalo.png", "iphone-2-sadarzhanie.png", "iphone-3-pleylisti.png", "iphone-4-ustroystva.png"],
+    "APP_IPAD_PRO_3GEN_129": ["ipad-1-nachalo.png", "ipad-2-sadarzhanie.png", "ipad-3-pleylisti.png", "ipad-4-ustroystva.png"]
+  }
+}

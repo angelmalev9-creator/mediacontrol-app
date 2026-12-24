@@ -14,7 +14,8 @@
   (телефон и Android TV, снимки в artifacts). Подписва се с `keystore/upload.jks` (създава се сам при първия
   билд с паролата от тайната `ANDROID_KEYSTORE_PASSWORD`). Google Play пази собствен ключ (Play App Signing).
 - **iOS** — на ръка (Actions → iOS → Run workflow): архив с Xcode 26 на облачен Mac, подписване автоматично с
-  App Store Connect API ключа, качване в TestFlight.
+  App Store Connect API ключа, качване в TestFlight. `task: store` попълва текстовете и снимките в App Store Connect
+  и закача последния билд (без да подава за преглед).
 
 ## Тайни (Settings → Secrets and variables → Actions)
 | Тайна | Какво |
@@ -29,4 +30,5 @@
 - `native/` — иконите, splash и TV банерът, които се копират върху проектите
 - `assets/` — изходните картинки (1024 икона, 2732 splash, TV банер)
 - `scripts/asc.py` — App Store Connect API (Bundle ID, екип, има ли приложение)
+- `scripts/store.py`, `store/appstore.json`, `store/screenshots/` — страницата в App Store (Actions → iOS → task: store)
 - `scripts/smoke.sh` — проверката на емулатора
