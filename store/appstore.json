@@ -5,6 +5,15 @@
   "primaryCategory": "BUSINESS",
   "secondaryCategory": "PRODUCTIVITY",
   "contentRights": "USES_THIRD_PARTY_CONTENT",
+  "ageRating": {
+    "advertising": true, "messagingAndChat": true,
+    "ageAssurance": false, "parentalControls": false, "sharedLocation": false, "socialMedia": false, "socialMediaAgeRestricted": false,
+    "unrestrictedWebAccess": false, "userGeneratedContent": false, "healthOrWellnessTopics": false, "gambling": false, "lootBox": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE", "contests": "NONE", "datingAndRelationships": "NONE", "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE", "horrorOrFearThemes": "NONE", "matureOrSuggestiveThemes": "NONE", "medicalOrTreatmentInformation": "NONE",
+    "profanityOrCrudeHumor": "NONE", "sexualContentGraphicAndNudity": "NONE", "sexualContentOrNudity": "NONE",
+    "violenceCartoonOrFantasy": "NONE", "violenceRealistic": "NONE", "violenceRealisticProlongedGraphicOrSadistic": "NONE"
+  },
   "privacyPolicyUrl": "https://mediagrup.bg/mediacontrol/app/privacy.html",
   "supportUrl": "https://mediagrup.bg/",
   "marketingUrl": "https://mediagrup.bg/",
