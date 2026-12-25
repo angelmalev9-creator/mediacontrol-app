@@ -7,13 +7,17 @@ on:
       task:
         description: 'build = билд и TestFlight · store = текстове, снимки и билд в страницата на App Store · simulator = снимки от симулатор'
         type: choice
-        options: [build, store, simulator]
+        options: [build, store, simulator, shots]
         default: build
       runner:
         description: 'Mac машина (другата — ако GitHub няма свободни)'
         type: choice
         options: [macos-26, macos-15, macos-15-intel]
         default: macos-26
+      shots_run:
+        description: 'shots: номерът (id) на минало пускане simulator'
+        type: string
+        default: ''
       upload:
         description: 'Качи в App Store Connect / TestFlight'
         type: boolean
@@ -176,3 +180,19 @@ jobs:
         with:
           name: ios-shots
           path: shots
+
+  # Снимките от симулатора → клона ci-shots-ios (както ci-shots-* при Android).
+  shots:
+    needs: simulator
+    if: ${{ always() && (needs.simulator.result == 'success' || inputs.task == 'shots') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.shots_run || github.run_id }}" -R "$GITHUB_REPOSITORY" -n ios-shots -D shots && cd shots
+          git init -q -b s && git add -A && git -c user.name=mediacontrol-ci -c user.email=ci@mediagrup.bg commit -q -m "ios $GITHUB_RUN_NUMBER"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" s:ci-shots-ios
