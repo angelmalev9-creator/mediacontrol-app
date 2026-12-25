@@ -74,6 +74,7 @@ if (which === 'android') {
 if (which === 'ios') {
   edit('ios/App/App/Info.plist', s => {
     const add = {
+      CFBundleDisplayName: '<string>Медия Груп</string>', // като името в App Store (Guideline 2.3.8)
       ITSAppUsesNonExemptEncryption: '<false/>',
       NSCameraUsageDescription: '<string>Камерата се ползва само когато снимаш снимка или видео, за да го качиш за екраните.</string>',
       NSPhotoLibraryUsageDescription: '<string>Достъп до снимките, за да избереш файл, който да се показва на екраните.</string>',
