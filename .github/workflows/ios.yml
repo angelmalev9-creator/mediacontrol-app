@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: 'build = билд и TestFlight · store = текстове, снимки и билд в страницата на App Store'
+        description: 'build = билд и TestFlight · store = текстове, снимки и билд в страницата на App Store · simulator = снимки от симулатор'
         type: choice
-        options: [build, store]
+        options: [build, store, simulator]
         default: build
       runner:
         description: 'Mac машина (другата — ако GitHub няма свободни)'
@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ inputs.task != 'store' }}
+    if: ${{ inputs.task == 'build' }}
     runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 60
     env:
@@ -137,3 +137,42 @@ jobs:
       - name: Изчисти ключа
         if: always()
         run: rm -rf "$HOME/private_keys"
+
+  # Пуска приложението на симулатор (iPhone и iPad) и прави снимки — без ключове и подпис.
+  simulator:
+    if: ${{ inputs.task == 'simulator' }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Проект и билд за симулатор
+        run: |
+          npm install --no-audit --no-fund
+          rm -rf ios && npx cap add ios && node scripts/native.mjs ios && npx cap sync ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/b.log" 2>&1 \
+            || { grep -E "error:" "$RUNNER_TEMP/b.log" | head -20; tail -30 "$RUNNER_TEMP/b.log"; exit 1; }
+      - name: Пускане и снимки
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/App.app); mkdir -p shots
+          plutil -p "$APP/Info.plist" | grep -E "UsageDescription|DisplayName|ShortVersion|Encryption"; ls "$APP" | grep -i privacy || true
+          for kind in "iPhone" "iPad"; do
+            ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('$kind')][-1])")
+            xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
+            xcrun simctl install "$ID" "$APP"
+            xcrun simctl launch "$ID" bg.mediagrup.mediacontrol; sleep 25
+            xcrun simctl io "$ID" screenshot "shots/$kind-1.png"
+            xcrun simctl spawn "$ID" launchctl list | grep mediacontrol && echo "$kind: работи" || echo "::error::$kind: приложението не работи"
+            sleep 20; xcrun simctl io "$ID" screenshot "shots/$kind-2.png"
+            xcrun simctl shutdown "$ID"
+          done
+          ls ~/Library/Logs/DiagnosticReports | grep -i "^App" && echo "::error::Има сривове" || echo "няма сривове"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-shots
+          path: shots
